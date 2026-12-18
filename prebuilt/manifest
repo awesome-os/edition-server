@@ -1,0 +1,12 @@
+# Release OCI layers for awesome-os/edition-server (data-only, SHA-256 pinned)
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0
+abi=c2e036cb
+signature=9cc1e9f9
+impl=84de6c09
+version=0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0
+release=https://github.com/awesome-os/edition-server/releases/download/v0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0
+source_commit=0000000000000000000000000000000000000000
+win32_x86_64=d4ca1cdf6021543ce86a17b39dea9f582e6c80347e6364dd9577c9876b7bebc8
+linux_x86_64=d4ca1cdf6021543ce86a17b39dea9f582e6c80347e6364dd9577c9876b7bebc8
+linux_aarch64=d4ca1cdf6021543ce86a17b39dea9f582e6c80347e6364dd9577c9876b7bebc8
+darwin_arm64=d4ca1cdf6021543ce86a17b39dea9f582e6c80347e6364dd9577c9876b7bebc8

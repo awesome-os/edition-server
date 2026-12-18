@@ -1,0 +1,16 @@
+name: CI — Server Edition Capability
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  capability-ci:
+    uses: awesome-os/.github/.github/workflows/capability-ci.yml@main
+    with:
+      run_native_build: true

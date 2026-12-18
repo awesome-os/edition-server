@@ -1,0 +1,15 @@
+{
+  "name": "@awesome-os/edition-server",
+  "version": "0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0",
+  "type": "module",
+  "description": "Awesome-OS Server Edition Capability — Headless Server, Cloud VM (x86_64, x86_64_v3, znver4, aarch64), and WSL2 capability profiles, server sysctl tuning, wsl.conf rendering, and cloud-init seed generation.",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/edition-server.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack"
+  },
+  "license": "Apache-2.0"
+}

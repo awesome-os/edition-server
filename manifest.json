@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.edition-server",
+  "name": "Awesome-OS Server Edition Capability",
+  "version": "0.0.0-tc2e036cb.9cc1e9f9.84de6c09.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Zero-dependency Awesome-OS Server Edition capability defining Headless Server, Cloud VM (x86_64, x86_64_v3, znver4, aarch64), and WSL2 capability profiles, server sysctl tuning, wsl.conf rendering, and cloud-init seed generation.",
+  "kinds": [
+    "service"
+  ],
+  "isolation": "section",
+  "osCaps": [
+    "PROACTOR_NATIVE_IO",
+    "PROCESS_JOB_TREE"
+  ],
+  "provides": [
+    "edition.profile",
+    "edition.capabilities",
+    "edition.wslConfig",
+    "edition.cloudInit"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "prebuilt": "prebuilt/manifest",
+  "triplet": {
+    "abi": "c2e036cb",
+    "signature": "9cc1e9f9",
+    "impl": "84de6c09"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "edition": "edition-server",
+  "origin": {
+    "adaptedFrom": [
+      "Server-Edition",
+      "cachyos-server-settings",
+      "cachyos-wsl"
+    ],
+    "notes": "Declarative Awesome-OS capability profiles adapting CachyOS Server-Edition, cachyos-server-settings, and cachyos-wsl into zero-GUI server, cloud VM, and WSL2 targets."
+  },
+  "architectures": [
+    {
+      "id": "x86_64",
+      "label": "x86-64 Baseline",
+      "capabilityTag": "cap.cpu.x86_64",
+      "serialConsole": "ttyS0,115200n8",
+      "kernelCapability": "cap.kernel.linux-server"
+    },
+    {
+      "id": "x86_64_v3",
+      "label": "x86-64-v3 (AVX2 / BMI2)",
+      "capabilityTag": "cap.cpu.x86_64_v3",
+      "serialConsole": "ttyS0,115200n8",
+      "kernelCapability": "cap.kernel.linux-server-v3"
+    },
+    {
+      "id": "znver4",
+      "label": "AMD Zen 4 (AVX-512)",
+      "capabilityTag": "cap.cpu.znver4",
+      "serialConsole": "ttyS0,115200n8",
+      "kernelCapability": "cap.kernel.linux-server-znver4"
+    },
+    {
+      "id": "aarch64",
+      "label": "ARM64 / AArch64",
+      "capabilityTag": "cap.cpu.aarch64",
+      "serialConsole": "ttyAMA0,115200n8",
+      "kernelCapability": "cap.kernel.linux-server-aarch64"
+    }
+  ],
+  "baseServerSysctl": {
+    "vm.swappiness": "10",
+    "vm.vfs_cache_pressure": "50",
+    "vm.dirty_background_ratio": "5",
+    "vm.dirty_ratio": "15",
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr",
+    "net.core.somaxconn": "4096",
+    "net.core.netdev_max_backlog": "16384",
+    "fs.inotify.max_user_watches": "524288",
+    "kernel.sched_autogroup_enabled": "0",
+    "kernel.nmi_watchdog": "0"
+  },
+  "profiles": [
+    {
+      "id": "headless-server",
+      "aliases": [
+        "server",
+        "bare-metal",
+        "headless"
+      ],
+      "name": "Awesome-OS Headless Server",
+      "description": "Bare-metal and rack server profile with no graphical display stack, BBR networking, server scheduler tuning, atomic updates, and hardened SSH.",
+      "headless": true,
+      "defaultArch": "x86_64_v3",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "znver4",
+        "aarch64"
+      ],
+      "bootloader": "cap.boot.ttfx",
+      "initSystem": "systemd",
+      "capabilities": [
+        "cap.core.base",
+        "cap.boot.ttfx",
+        "cap.hw.detect",
+        "cap.scheduler.server",
+        "cap.updater.atomic",
+        "cap.net.systemd-networkd",
+        "cap.net.openssh",
+        "cap.net.nftables",
+        "cap.storage.zram",
+        "cap.storage.btrfs",
+        "cap.telemetry.journald-minimal"
+      ],
+      "services": [
+        "systemd-networkd.service",
+        "systemd-resolved.service",
+        "sshd.service",
+        "nftables.service",
+        "systemd-timesyncd.service"
+      ],
+      "sysctl": {
+        "net.ipv4.tcp_fastopen": "3",
+        "net.ipv4.tcp_mtu_probing": "1"
+      }
+    },
+    {
+      "id": "cloud-vm",
+      "aliases": [
+        "cloud",
+        "vm",
+        "cloud-guest"
+      ],
+      "name": "Awesome-OS Cloud VM",
+      "description": "Minimal cloud hypervisor image profile with VirtIO drivers, cloud-init NoCloud/metadata provisioning, serial console, and architecture-tiered capability bundles.",
+      "headless": true,
+      "defaultArch": "x86_64_v3",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "znver4",
+        "aarch64"
+      ],
+      "bootloader": "cap.boot.ttfx-uefi",
+      "initSystem": "systemd",
+      "capabilities": [
+        "cap.core.base",
+        "cap.boot.ttfx-uefi",
+        "cap.vm.virtio-net",
+        "cap.vm.virtio-blk",
+        "cap.vm.qemu-guest-agent",
+        "cap.cloud.init",
+        "cap.scheduler.server",
+        "cap.updater.atomic",
+        "cap.net.systemd-networkd",
+        "cap.net.openssh",
+        "cap.net.nftables",
+        "cap.storage.zram"
+      ],
+      "services": [
+        "cloud-init-local.service",
+        "cloud-init.service",
+        "cloud-config.service",
+        "cloud-final.service",
+        "systemd-networkd.service",
+        "systemd-resolved.service",
+        "sshd.service",
+        "qemu-guest-agent.service"
+      ],
+      "sysctl": {
+        "net.ipv4.tcp_keepalive_time": "60",
+        "net.ipv4.tcp_keepalive_intvl": "10",
+        "net.ipv4.tcp_keepalive_probes": "6",
+        "net.ipv4.tcp_mtu_probing": "1"
+      }
+    },
+    {
+      "id": "wsl2",
+      "aliases": [
+        "wsl",
+        "windows-subsystem"
+      ],
+      "name": "Awesome-OS WSL2 Edition",
+      "description": "Windows Subsystem for Linux 2 rootfs capability profile adapting cachyos-wsl with systemd boot, Windows interop, automount metadata, and zero bare-metal bootloader overhead.",
+      "headless": true,
+      "defaultArch": "x86_64_v3",
+      "supportedArchitectures": [
+        "x86_64",
+        "x86_64_v3",
+        "znver4",
+        "aarch64"
+      ],
+      "bootloader": "wsl-host",
+      "initSystem": "systemd",
+      "capabilities": [
+        "cap.core.base",
+        "cap.wsl.systemd",
+        "cap.wsl.interop",
+        "cap.wsl.wslg-bridge",
+        "cap.updater.atomic",
+        "cap.shell.posix",
+        "cap.net.openssh-client"
+      ],
+      "services": [
+        "systemd-resolved.service",
+        "systemd-journald.service"
+      ],
+      "sysctl": {
+        "fs.inotify.max_user_watches": "1048576"
+      },
+      "wslDefaults": {
+        "boot": {
+          "systemd": true,
+          "command": ""
+        },
+        "automount": {
+          "enabled": true,
+          "mountFsTab": true,
+          "root": "/mnt/",
+          "options": "metadata,umask=22,fmask=11"
+        },
+        "network": {
+          "generateHosts": true,
+          "generateResolvConf": true,
+          "hostname": "awesome-os-wsl"
+        },
+        "interop": {
+          "enabled": true,
+          "appendWindowsPath": true
+        },
+        "user": {
+          "default": "awesome"
+        }
+      }
+    }
+  ]
+}
