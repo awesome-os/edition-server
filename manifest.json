@@ -30,5 +30,9 @@
     "abi": "c2e036cb",
     "signature": "9cc1e9f9",
     "impl": "84de6c09"
-  }
+  },
+  "zone": "product",
+  "plane": null,
+  "specialize": false,
+  "defaultProfile": "x86_64-v3-b8g_v1@dispatch"
 }
